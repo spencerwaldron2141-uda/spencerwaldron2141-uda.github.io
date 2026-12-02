@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="A basic calculator that works offline.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Calculator">
+  <title>Calculator</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calc" aria-label="Calculator">
+    <output class="display" aria-live="polite"><span id="display">0</span></output>
+    <div class="keys">
+      <button class="key fn" data-key="C" aria-label="Clear">C</button>
+      <button class="key fn" data-key="back" aria-label="Backspace">&#9003;</button>
+      <button class="key op" data-key="/" aria-label="Divide">&divide;</button>
+      <button class="key op" data-key="*" aria-label="Multiply">&times;</button>
+      <button class="key" data-key="7">7</button>
+      <button class="key" data-key="8">8</button>
+      <button class="key" data-key="9">9</button>
+      <button class="key op" data-key="-" aria-label="Subtract">&minus;</button>
+      <button class="key" data-key="4">4</button>
+      <button class="key" data-key="5">5</button>
+      <button class="key" data-key="6">6</button>
+      <button class="key op" data-key="+" aria-label="Add">+</button>
+      <button class="key" data-key="1">1</button>
+      <button class="key" data-key="2">2</button>
+      <button class="key" data-key="3">3</button>
+      <button class="key eq" data-key="=" aria-label="Equals">=</button>
+      <button class="key zero" data-key="0">0</button>
+      <button class="key" data-key="." aria-label="Decimal point">.</button>
+    </div>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
