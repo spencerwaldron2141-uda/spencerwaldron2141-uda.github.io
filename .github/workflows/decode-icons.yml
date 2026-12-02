@@ -1,0 +1,21 @@
+name: Decode app icons
+on:
+  push:
+    paths: ['**/icons-b64/*.b64']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Turn base64 icon files into PNGs
+        run: |
+          for d in $(find . -type d -name icons-b64); do
+            app=$(dirname "$d"); mkdir -p "$app/icons"
+            for f in "$d"/*.b64; do base64 -d "$f" > "$app/icons/$(basename "$f" .b64).png"; done
+            git rm -rq "$d"
+          done
+          git config user.name "icon-decoder"; git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -m "Decode app icons" && git push || echo "nothing to do"
